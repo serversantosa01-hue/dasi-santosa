@@ -1,0 +1,6 @@
+{
+  "name": "DASI SANTOSA",
+  "description": "Data dan Administrasi Sekolah Integrasi — Satu Sistem, Semua Terintegrasi",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

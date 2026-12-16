@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --theme-bg: #f8faf9;
+    --theme-surface: #ffffff;
+    --theme-surface-muted: #f1f5f3;
+    --theme-border: #dce4df;
+    --theme-text: #0f1f17;
+    --theme-text-muted: #52635a;
+    --theme-accent: #059669;
+    --theme-accent-hover: #047857;
+    --theme-accent-soft: #d1fae5;
+    --theme-accent-ink: #ffffff;
+    --theme-sidebar-bg: #0c291e;
+    --theme-sidebar-text: #ecfdf5;
+  }
+
+  [data-theme="royal-indigo"] {
+    --theme-bg: #f7f8fc;
+    --theme-surface: #ffffff;
+    --theme-surface-muted: #eef0f8;
+    --theme-border: #d9dfee;
+    --theme-text: #0f172a;
+    --theme-text-muted: #475569;
+    --theme-accent: #4338ca;
+    --theme-accent-hover: #3730a3;
+    --theme-accent-soft: #e0e7ff;
+    --theme-accent-ink: #ffffff;
+    --theme-sidebar-bg: #1e1b4b;
+    --theme-sidebar-text: #eef2ff;
+  }
+
+  [data-theme="amber-heritage"] {
+    --theme-bg: #faf8f5;
+    --theme-surface: #ffffff;
+    --theme-surface-muted: #f4efe6;
+    --theme-border: #e5dccb;
+    --theme-text: #1c1917;
+    --theme-text-muted: #57534e;
+    --theme-accent: #b45309;
+    --theme-accent-hover: #92400e;
+    --theme-accent-soft: #fef3c7;
+    --theme-accent-ink: #ffffff;
+    --theme-sidebar-bg: #291d12;
+    --theme-sidebar-text: #fef3c7;
+  }
+
+  [data-theme="oceanic-teal"] {
+    --theme-bg: #f4fafa;
+    --theme-surface: #ffffff;
+    --theme-surface-muted: #e9f3f4;
+    --theme-border: #cfe2e4;
+    --theme-text: #0f2428;
+    --theme-text-muted: #4a6368;
+    --theme-accent: #0f766e;
+    --theme-accent-hover: #115e59;
+    --theme-accent-soft: #ccfbf1;
+    --theme-accent-ink: #ffffff;
+    --theme-sidebar-bg: #0f2f33;
+    --theme-sidebar-text: #f0fdfa;
+  }
+
+  [data-theme="obsidian-night"] {
+    --theme-bg: #0b1120;
+    --theme-surface: #11192c;
+    --theme-surface-muted: #1a243b;
+    --theme-border: #26334d;
+    --theme-text: #f1f5f9;
+    --theme-text-muted: #94a3b8;
+    --theme-accent: #10b981;
+    --theme-accent-hover: #059669;
+    --theme-accent-soft: #064e3b;
+    --theme-accent-ink: #ffffff;
+    --theme-sidebar-bg: #070b14;
+    --theme-sidebar-text: #e2e8f0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-bg-active {
+  --theme-surface: rgba(255, 255, 255, 0.88);
+  --theme-surface-muted: rgba(241, 245, 243, 0.82);
+}
+
+[data-theme="obsidian-night"] .custom-bg-active {
+  --theme-surface: rgba(17, 25, 44, 0.88);
+  --theme-surface-muted: rgba(26, 36, 59, 0.84);
+}
+
+/* Motif Religi Islami: Ornamen Bintang Segi Delapan (Rub el Hizb) & Kisi Arabesque */
+.bg-motif-religi {
+  background-color: var(--theme-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23059669' stroke-opacity='0.085' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke-opacity='0.075'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%23b45309' fill-opacity='0.09' stroke='none'/%3E%3Cpath d='M0 48 H14 M82 48 H96 M48 0 V14 M48 82 V96' stroke-opacity='0.075'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80' stroke-opacity='0.065'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.06'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.06'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.06'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+[data-theme="royal-indigo"] .bg-motif-religi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%234338ca' stroke-opacity='0.075' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke-opacity='0.065'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%234338ca' fill-opacity='0.09' stroke='none'/%3E%3Cpath d='M0 48 H14 M82 48 H96 M48 0 V14 M48 82 V96' stroke-opacity='0.065'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80' stroke-opacity='0.055'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.05'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.05'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.05'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="amber-heritage"] .bg-motif-religi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='0.085' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke-opacity='0.07'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%23b45309' fill-opacity='0.1' stroke='none'/%3E%3Cpath d='M0 48 H14 M82 48 H96 M48 0 V14 M48 82 V96' stroke-opacity='0.07'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80' stroke-opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="oceanic-teal"] .bg-motif-religi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230f766e' stroke-opacity='0.085' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke-opacity='0.07'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%230f766e' fill-opacity='0.095' stroke='none'/%3E%3Cpath d='M0 48 H14 M82 48 H96 M48 0 V14 M48 82 V96' stroke-opacity='0.07'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80' stroke-opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.055'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="obsidian-night"] .bg-motif-religi {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.12' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke-opacity='0.1'/%3E%3Ccircle cx='48' cy='48' r='3.2' fill='%23f59e0b' fill-opacity='0.13' stroke='none'/%3E%3Cpath d='M0 48 H14 M82 48 H96 M48 0 V14 M48 82 V96' stroke-opacity='0.09'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80' stroke-opacity='0.08'/%3E%3Ccircle cx='0' cy='0' r='10' stroke-opacity='0.08'/%3E%3Ccircle cx='96' cy='0' r='10' stroke-opacity='0.08'/%3E%3Ccircle cx='0' cy='96' r='10' stroke-opacity='0.08'/%3E%3Ccircle cx='96' cy='96' r='10' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes ds-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes ds-orbit-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ds-ambient-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.02); }
+}
+
+.animate-ds-orbit {
+  animation: ds-orbit 2.4s linear infinite;
+}
+
+.animate-ds-orbit-reverse {
+  animation: ds-orbit-reverse 3.6s linear infinite;
+}
+
+.animate-ds-float {
+  animation: ds-ambient-float 5s ease-in-out infinite;
+}
+
+@keyframes ds-marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-ds-marquee {
+  display: inline-block;
+  min-width: 100%;
+  white-space: nowrap;
+  animation: ds-marquee 26s linear infinite;
+}
+
+.animate-ds-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ds-nav-pop {
+  0% { transform: translateY(2px) scale(0.95); }
+  55% { transform: translateY(-3px) scale(1.07); }
+  100% { transform: translateY(-1px) scale(1.03); }
+}
+
+.animate-ds-nav-pop {
+  animation: ds-nav-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ds-orbit,
+  .animate-ds-orbit-reverse,
+  .animate-ds-float,
+  .animate-ds-marquee,
+  .animate-ds-nav-pop {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
